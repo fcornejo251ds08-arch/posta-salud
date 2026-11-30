@@ -5,9 +5,18 @@
 @section('contenido')
     <header style="display: flex; justify-content: space-between; align-items: center;">
         <h1>{{ $paciente->apellidos }}, {{ $paciente->nombres }}</h1>
-        <div>
-            <a href="{{ route('pacientes.edit', $paciente) }}" role="button">Editar</a>
-            <a href="{{ route('pacientes.index') }}" role="button" class="secondary">Volver</a>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+            @if (auth()->user()->tieneRol('administrador', 'recepcion'))
+                <a href="{{ route('pacientes.edit', $paciente) }}" role="button">Editar</a>
+            @endif
+            @if (auth()->user()->tieneRol('administrador'))
+                <form method="POST" action="{{ route('pacientes.destroy', $paciente) }}" style="margin: 0;" onsubmit="return confirm('¿Eliminar a este paciente?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="secondary">Eliminar</button>
+                </form>
+            @endif
+            <a href="{{ route('pacientes.index') }}" role="button" class="secondary outline">Volver</a>
         </div>
     </header>
 

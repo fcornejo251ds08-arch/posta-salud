@@ -19,10 +19,22 @@ Route::middleware('auth')->group(function () {
     Route::get('/', fn () => view('inicio'))->name('inicio');
     Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
 
-    Route::resource('pacientes', PacienteController::class);
-    Route::resource('personal-medico', PersonalMedicoController::class)
-        ->parameters(['personal-medico' => 'personalMedico'])
-        ->except(['destroy']);
-    Route::patch('personal-medico/{personalMedico}/estado', [PersonalMedicoController::class, 'cambiarEstado'])
-        ->name('personal-medico.estado');
+    // Solo administrador
+    Route::middleware('rol:administrador')->group(function () {
+        Route::resource('pacientes', PacienteController::class)->only(['destroy']);
+        Route::resource('personal-medico', PersonalMedicoController::class)
+            ->parameters(['personal-medico' => 'personalMedico'])
+            ->except(['destroy']);
+        Route::patch('personal-medico/{personalMedico}/estado', [PersonalMedicoController::class, 'cambiarEstado'])
+            ->name('personal-medico.estado');
+    });
+
+    // Administrador y recepción
+    Route::middleware('rol:administrador,recepcion')->group(function () {
+        Route::resource('pacientes', PacienteController::class)
+            ->only(['create', 'store', 'edit', 'update']);
+    });
+
+    // Cualquier usuario con sesión (va al final)
+    Route::resource('pacientes', PacienteController::class)->only(['index', 'show']);
 });
