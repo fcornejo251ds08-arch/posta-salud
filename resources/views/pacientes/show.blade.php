@@ -36,7 +36,7 @@
                 @foreach($paciente->citas as $cita)
                     <tr>
                         <td>{{ $cita->fecha_hora }}</td>
-                        <td>{{ $cita->personal->apellidos ?? '—' }}, {{ $cita->personal->nombres ?? '' }}</td>
+                        <td>{{ $cita->personalMedico->apellidos ?? '—' }}, {{ $cita->personalMedico->nombres ?? '' }}</td>
                         <td>{{ $cita->motivo }}</td>
                         <td>{{ $cita->estado }}</td>
                     </tr>
@@ -61,7 +61,7 @@
                 @foreach($paciente->atenciones as $atencion)
                     <tr>
                         <td>{{ $atencion->fecha_atencion }}</td>
-                        <td>{{ $atencion->personal->apellidos ?? '—' }}, {{ $atencion->personal->nombres ?? '' }}</td>
+                        <td>{{ $atencion->personalMedico->apellidos ?? '—' }}, {{ $atencion->personalMedico->nombres ?? '' }}</td>
                         <td>{{ $atencion->diagnostico }}</td>
                     </tr>
                 @endforeach

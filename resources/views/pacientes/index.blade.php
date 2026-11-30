@@ -8,6 +8,18 @@
         <a href="{{ route('pacientes.create') }}" role="button">+ Nuevo paciente</a>
     </header>
 
+    <form method="GET" action="{{ route('pacientes.index') }}" role="search" style="margin-bottom: 1rem;">
+        <input type="search" name="buscar" value="{{ $buscar ?? '' }}" placeholder="Buscar por DNI, apellidos o nombres...">
+        <button type="submit">Buscar</button>
+    </form>
+
+    @if(!empty($buscar))
+        <p style="margin-bottom: 1rem;">
+            Mostrando resultados para <strong>"{{ $buscar }}"</strong> ·
+            <a href="{{ route('pacientes.index') }}">Limpiar búsqueda</a>
+        </p>
+    @endif
+
     @if(session('ok'))
         <article style="border-left: 4px solid var(--pico-primary); padding: 0.75rem 1rem;">
             {{ session('ok') }}

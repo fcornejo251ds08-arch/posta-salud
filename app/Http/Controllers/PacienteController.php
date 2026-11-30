@@ -5,16 +5,25 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePacienteRequest;
 use App\Http\Requests\UpdatePacienteRequest;
 use App\Models\Paciente;
+use Illuminate\Http\Request;
 
 class PacienteController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pacientes = Paciente::orderBy('apellidos')
-            ->orderBy('nombres')
-            ->paginate(10);
+        $buscar = $request->input('buscar');
 
-        return view('pacientes.index', compact('pacientes'));
+        $pacientes = Paciente::when($buscar, function ($query, $buscar) {
+                $query->where('dni', 'ILIKE', "%{$buscar}%")
+                      ->orWhere('apellidos', 'ILIKE', "%{$buscar}%")
+                      ->orWhere('nombres', 'ILIKE', "%{$buscar}%");
+            })
+            ->orderBy('apellidos')
+            ->orderBy('nombres')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('pacientes.index', compact('pacientes', 'buscar'));
     }
 
     public function create()
@@ -33,7 +42,7 @@ class PacienteController extends Controller
 
     public function show(Paciente $paciente)
     {
-        $paciente->load(['citas.personal', 'atenciones.personal']);
+        $paciente->load(['citas.personalMedico', 'atenciones.personalMedico']);
 
         return view('pacientes.show', compact('paciente'));
     }
