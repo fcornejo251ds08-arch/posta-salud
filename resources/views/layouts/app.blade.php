@@ -5,18 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('titulo', 'Inicio') · {{ config('app.name') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        nav form { margin: 0; }
+        nav button { margin: 0; padding: .35rem .9rem; }
+    </style>
 </head>
 <body>
     <header class="container">
         <nav>
             <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
-            <ul>
-                <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
-                <li><a href="#">Personal médico</a></li>
-                <li><a href="#">Citas</a></li>
-                <li><a href="#">Atenciones</a></li>
-            </ul>
+            @auth
+                <ul>
+                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
+                    <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
+                    <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+                    <li><a href="#">Citas</a></li>
+                    <li><a href="#">Atenciones</a></li>
+                </ul>
+                <ul>
+                    <li><small>{{ auth()->user()->name }} · {{ auth()->user()->nombreRol() }}</small></li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="secondary outline">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            @endauth
         </nav>
     </header>
     <main class="container">
